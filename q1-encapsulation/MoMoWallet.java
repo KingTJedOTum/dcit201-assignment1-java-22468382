@@ -53,20 +53,21 @@ public class MoMoWallet {
              if (!withdraw(amount, pin)) {
                 return false;
             }
-        to.deposit(amount);
-        return true;
-        
-        }
-
+             to.deposit(amount);
+             return true;
             }
-        
 
-    
-    
-    
-    
-    
-    
+         public boolean changePin(String oldPin, String newPin) {
+    if (!this.pin.equals (oldPin)) {
+        return false;
+    }
+    if (newPin == null || !newPin.matches("\\d{4}")) {
+        return false;
+    }
+    this.pin = newPin;
+    return true;
+}
+}
     
     
     

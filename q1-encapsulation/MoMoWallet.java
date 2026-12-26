@@ -24,7 +24,7 @@ public class MoMoWallet {
         this.pin = pin;
         this.balance = 0.0;
         this.withdrawnToday = 0.0;
-        this.transactionCount = 0;
+        this.transactionCount = 0;}
 
         public boolean deposit (double amount) {
             if (amount <= 0) {
@@ -46,7 +46,33 @@ public class MoMoWallet {
             this.transactionCount++;
             return true;
         }
-    }
+        public boolean transfer(MoMoWallet to , double amount, String pin) {
+             if (to == null || to == this) {
+                return false;
+             }
+             if (!withdraw(amount, pin)) {
+                return false;
+            }
+        to.deposit(amount);
+        return true;
+        
+        }
+
+            }
+        
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    
+    
         
     
     

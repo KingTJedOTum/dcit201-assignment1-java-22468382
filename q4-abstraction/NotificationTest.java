@@ -2,6 +2,7 @@
 public class NotificationTest {
     public static void main(String[] args) {
         NotificationService service = new NotificationService();
+        
 
         service.add(new SmsNotification("0241234567", "Lectures start on Monday."));
         service.add(new EmailNotification("student@st.ug.edu.gh", "Your assignment is due on Friday at midnight."));

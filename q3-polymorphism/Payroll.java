@@ -22,7 +22,7 @@ public class Payroll {
         System.out.println(e.getName() +"worked"+ ((HourlyEmployee)e).getHoursWorked() );
 } 
     else if(e instanceof CommissionEmployee){
-        System.out.println(e.getName() +"is a commission employee with a monthly salary of"+ );
+        System.out.println(e.getName() +"is a commission employee with a monthly salary of"+ ((CommissionEmployee)e).getSalesTotal() );
     }
     else{
         System.out.println(e.getName() +"is an unknown type of employee");

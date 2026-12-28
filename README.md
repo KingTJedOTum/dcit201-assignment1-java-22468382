@@ -82,5 +82,68 @@ public String getRegistrationNumber() {
 
  The error happens because getRegistrationNumber() is declared final in Vehicle, so subclasses cannot override it. This is useful because a taxi shouldn't be able to report a registration number different from its real one.
 
+ ## Question 3: Polymorphism
+
+**Run:** `cd q3-polymorphism`, then `javac *.java` and `java PayrollTest`
+
+**Output:**
+ 
+>> java PayrollTest
+Total Payroll: GHS 1.500079001E8
+Name: Alice, Staff ID: H001,Role: Hourly, Pay: 3200.00
+Bonus (10%): GHS 320.0
+Bonus (5%): GHS 160.0
+Aliceworked160.0
+
+Name: Bob, Staff ID: C001,Role: Commission, Pay: 150000000.10
+Bonus (10%): GHS 1.500000001E7
+Bonus (5%): GHS 7500000.005
+Bobis a commission employee with a monthly salary of50000.0
+
+Name: Charlie, Staff ID: I001,Role: Intern, Pay: 1200.00Bonus (10%): GHS 120.0
+Bonus (5%): GHS 60.0
+Charlieis an unknown type of employee
+
+Name: David, Staff ID: H002,Role: Salaried, Pay: 3500.00Bonus (10%): GHS 350.0
+Bonus (5%): GHS 175.0
+Davidis an unknown type of employee
+
+
+**Compile-time polymorphism:** The two overloaded methods in Payroll,
+calculateBonus(Employee e) and calculateBonus(Employee e, double percent).
+They share a name but have different parameters, so the compiler decides
+which one to call from the arguments.
+
+**Run-time polymorphism:** HourlyEmployee, CommissionEmployee and Intern
+override methods from Employee, such as getRole() and calculatePay().
+Java decides which version to run while the program is running, based on
+the actual object.
+
+**Why each employee prints the correct role:** The Employee[] type only
+controls which methods can be called. Each element still refers to an
+object of its own class, so when toString() calls getRole(), Java runs
+that class's version (dynamic dispatch).
+
+###mQuestion 4: Abstraction
+run: cd q4-abstraction,javac *.java,java NotificationTest
+
+Output:
+SMS to 0241234567: Lectures start on Monday. (GHS 0.05)
+Email to student@st.ug.edu.gh: Your assignment is due on Frid... (GHS 0.00)
+Push to tok_abc12345: Lab moved to Room 2. (GHS 0.00)
+FAILED: invalid SMS recipient: 12345
+SMS to 0201234567: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA... (GHS 0.10)
+Total cost: GHS 0.15
+--- Scheduling ---
+SMS to 0241234567 scheduled for 2027-01-04 08:00
+Email to student@st.ug.edu.gh scheduled for 2027-01-04 08:00
+SMS to 0201234567 scheduled for 2027-01-04 08:00
+
+Compiler Error:
+NotificationTest.java:5: error: Notification is abstract; cannot be instantiated
+        Notification n = new Notification("a", "b");
+                         ^
+1 error
+
 ### AI Statement
 I used AI to help me better understand the assignment and alsocheck the errors in my code when i was typing and it also sharpened my read me answers
